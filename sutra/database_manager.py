@@ -143,19 +143,59 @@ class DatabaseManager:
             return columns
     
     def get_schema_context(self) -> str:
-        """Get database schema"""
+        """Get database schema with relationship information"""
         if self.db_type == 'mysql':
             tables = self.get_tables()
             schema = []
             for table in tables:
                 self.cursor.execute(f"SHOW CREATE TABLE {table}")
                 schema.append(self.cursor.fetchone()[1])
-            return '\n'.join(schema)
+            schema_text = '\n'.join(schema)
         else:
             self.cursor.execute(
                 "SELECT sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%';"
             )
-            return '\n'.join([row[0] for row in self.cursor.fetchall()])
+            schema_text = '\n'.join([row[0] for row in self.cursor.fetchall()])
+        
+        # Add relationship summary at the beginning
+        relationships = self._extract_relationships(schema_text)
+        if relationships:
+            relationship_summary = "\n=== TABLE RELATIONSHIPS ===\n" + "\n".join(relationships) + "\n\n=== FULL SCHEMA ===\n"
+            return relationship_summary + schema_text
+        return schema_text
+    
+    def _extract_relationships(self, schema_text: str) -> List[str]:
+        """Extract and format foreign key relationships from schema"""
+        import re
+        relationships = []
+        
+        # Pattern to match FOREIGN KEY statements
+        fk_pattern = r'FOREIGN KEY\s*\(([^)]+)\)\s*REFERENCES\s+(\w+)\s*\(([^)]+)\)'
+        
+        # Split schema into individual table definitions
+        tables = schema_text.split('CREATE TABLE')
+        
+        for table_def in tables:
+            if not table_def.strip():
+                continue
+            
+            # Extract table name
+            table_match = re.search(r'[`"]?(\w+)[`"]?', table_def)
+            if not table_match:
+                continue
+            table_name = table_match.group(1)
+            
+            # Find all foreign keys in this table
+            for match in re.finditer(fk_pattern, table_def, re.IGNORECASE):
+                fk_column = match.group(1).strip('`" ')
+                ref_table = match.group(2).strip('`" ')
+                ref_column = match.group(3).strip('`" ')
+                
+                relationships.append(
+                    f"  {table_name}.{fk_column} → {ref_table}.{ref_column}"
+                )
+        
+        return relationships
     
     def display_tables(self):  # FIX: Proper indentation - part of class
         """Display all tables with their structure and data"""

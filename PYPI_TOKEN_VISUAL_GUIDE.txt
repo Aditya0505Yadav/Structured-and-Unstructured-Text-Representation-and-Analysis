@@ -1,0 +1,196 @@
+╔════════════════════════════════════════════════════════════════════╗
+║          PyPI API Token - Quick Visual Guide                       ║
+╚════════════════════════════════════════════════════════════════════╝
+
+┌─ STEP 1: Go to PyPI ────────────────────────────────────────────────┐
+│                                                                      │
+│  🌐 Open browser: https://pypi.org                                  │
+│                                                                      │
+│  If you DON'T have an account:                                      │
+│  ├─→ Click "Register" (top right)                                   │
+│  ├─→ Fill in: Username, Email, Password                             │
+│  ├─→ Verify email                                                   │
+│  └─→ Login                                                          │
+│                                                                      │
+│  If you HAVE an account:                                            │
+│  └─→ Click "Log in" (top right)                                     │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 2: Navigate to API Tokens ────────────────────────────────────┐
+│                                                                      │
+│  After logging in:                                                   │
+│  ┌────────────────────────────────────────────────────────────┐    │
+│  │  👤 [Your Username ▼]  (top right corner)                  │    │
+│  └────────────────────────────────────────────────────────────┘    │
+│       │                                                              │
+│       ├─→ Click your username dropdown                              │
+│       └─→ Select "Account settings"                                 │
+│                                                                      │
+│  Scroll down to find:                                               │
+│  ┌────────────────────────────────────────────────────────────┐    │
+│  │  🔑 API tokens                                             │    │
+│  │  ┌────────────────────────────────────────────┐           │    │
+│  │  │  [Add API token]                           │           │    │
+│  │  └────────────────────────────────────────────┘           │    │
+│  └────────────────────────────────────────────────────────────┘    │
+│                                                                      │
+│  Click the [Add API token] button                                   │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 3: Create Token ──────────────────────────────────────────────┐
+│                                                                      │
+│  Fill in the form:                                                   │
+│  ┌────────────────────────────────────────────────────────────┐    │
+│  │  Token name:  [QuerySUTRA                          ]       │    │
+│  │                                                            │    │
+│  │  Scope:       ○ Entire account (all projects)             │    │
+│  │               ● Project: QuerySUTRA ← RECOMMENDED          │    │
+│  │                                                            │    │
+│  │               [Add token]                                  │    │
+│  └────────────────────────────────────────────────────────────┘    │
+│                                                                      │
+│  Choose "Project: QuerySUTRA" if QuerySUTRA already exists          │
+│  Choose "Entire account" if this is your first upload               │
+│                                                                      │
+│  Click [Add token]                                                  │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 4: COPY YOUR TOKEN ───────────────────────────────────────────┐
+│                                                                      │
+│  ⚠️  CRITICAL: This is shown ONLY ONCE! ⚠️                          │
+│                                                                      │
+│  You'll see something like:                                          │
+│  ┌────────────────────────────────────────────────────────────┐    │
+│  │  ✅ Token created successfully!                            │    │
+│  │                                                            │    │
+│  │  Token:                                                    │    │
+│  │  ┌──────────────────────────────────────────────────┐     │    │
+│  │  │ pypi-AgEIcHlwaS5vcmcCJGFiY2RlZi0xMjM0LTU2NzgtO │     │    │
+│  │  │ TBhYi1jZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXpBQkNERU │     │    │
+│  │  │ ZHH0lKTE1OT1BRUlNUVVZXWFlaYWJjZGVmZ2hpamtsbW │     │    │
+│  │  │ ...                                              │     │    │
+│  │  └──────────────────────────────────────────────────┘     │    │
+│  │                                                            │    │
+│  │  [Copy token] ← Click this!                               │    │
+│  └────────────────────────────────────────────────────────────┘    │
+│                                                                      │
+│  ACTION: Click [Copy token] or manually select and copy             │
+│                                                                      │
+│  ⚠️  Save it somewhere safe! You won't see it again! ⚠️             │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 5: Save Token to .pypirc File ────────────────────────────────┐
+│                                                                      │
+│  Open Notepad (Windows) or any text editor                           │
+│                                                                      │
+│  Create file: C:\Users\ADITYA BATTA\.pypirc                         │
+│                                                                      │
+│  Paste this content (replace YOUR-TOKEN with what you copied):      │
+│  ┌────────────────────────────────────────────────────────────┐    │
+│  │  [distutils]                                               │    │
+│  │  index-servers =                                           │    │
+│  │      pypi                                                  │    │
+│  │      testpypi                                              │    │
+│  │                                                            │    │
+│  │  [pypi]                                                    │    │
+│  │  username = __token__                                      │    │
+│  │  password = pypi-YOUR-ACTUAL-TOKEN-HERE                    │    │
+│  │                                                            │    │
+│  │  [testpypi]                                                │    │
+│  │  repository = https://test.pypi.org/legacy/                │    │
+│  │  username = __token__                                      │    │
+│  │  password = pypi-YOUR-TEST-TOKEN-HERE                      │    │
+│  └────────────────────────────────────────────────────────────┘    │
+│                                                                      │
+│  IMPORTANT:                                                          │
+│  ✓ No file extension (just .pypirc, not .pypirc.txt)                │
+│  ✓ Username is literally "__token__" (with underscores)             │
+│  ✓ Password is your full token starting with "pypi-"                │
+│                                                                      │
+│  Save the file!                                                      │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 6: Verify Setup ──────────────────────────────────────────────┐
+│                                                                      │
+│  Open Command Prompt or PowerShell:                                  │
+│                                                                      │
+│  cd C:\Users\ADITYA BATTA\Desktop\SUTRA                             │
+│  pip install build twine                                             │
+│                                                                      │
+│  Check if file exists:                                               │
+│  dir C:\Users\ADITYA BATTA\.pypirc                                  │
+│                                                                      │
+│  Should show:                                                        │
+│  ┌────────────────────────────────────────────────────────────┐    │
+│  │  Directory of C:\Users\ADITYA BATTA                        │    │
+│  │  02/01/2026  10:30 AM    345 .pypirc                       │    │
+│  └────────────────────────────────────────────────────────────┘    │
+│                                                                      │
+│  ✅ Ready to publish!                                               │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 7: Publish! ──────────────────────────────────────────────────┐
+│                                                                      │
+│  Run the publisher:                                                  │
+│                                                                      │
+│  python publish_to_pypi.py                                           │
+│                                                                      │
+│  The script will automatically:                                      │
+│  ✓ Update version to 0.6.0                                          │
+│  ✓ Build the package                                                │
+│  ✓ Upload to PyPI using your token                                  │
+│                                                                      │
+│  NO manual password entry needed! 🎉                                │
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════╗
+║                    TROUBLESHOOTING                                  ║
+╚════════════════════════════════════════════════════════════════════╝
+
+❌ "Invalid credentials"
+   → Check username is "__token__" (not your PyPI username!)
+   → Check password starts with "pypi-"
+   → Make sure no extra spaces in .pypirc
+
+❌ ".pypirc not found"
+   → Make sure it's in C:\Users\ADITYA BATTA\ (not in project folder)
+   → Check filename is exactly ".pypirc" (no .txt)
+   → Use: dir C:\Users\ADITYA BATTA\.pypirc to verify
+
+❌ "403 Forbidden"
+   → Token might be for wrong project
+   → Create new token with "Entire account" scope
+   → Or make sure you own the QuerySUTRA project on PyPI
+
+❌ "Package already exists"
+   → You're trying to upload same version twice
+   → Increment version in setup.py (e.g., 0.6.0 → 0.6.1)
+
+╔════════════════════════════════════════════════════════════════════╗
+║                     QUICK REFERENCE                                 ║
+╚════════════════════════════════════════════════════════════════════╝
+
+📍 PyPI Website:     https://pypi.org
+📍 Login:            https://pypi.org/account/login/
+📍 API Tokens:       https://pypi.org/manage/account/token/
+📍 Your Packages:    https://pypi.org/manage/projects/
+
+📄 .pypirc Location: C:\Users\ADITYA BATTA\.pypirc
+
+🔑 Username:         __token__
+🔑 Password:         pypi-YOUR-TOKEN-HERE
+
+🚀 Publish Command:  python publish_to_pypi.py
+
+═══════════════════════════════════════════════════════════════════════
+
+                    Ready to publish? 🎊
+                    
+                    python publish_to_pypi.py

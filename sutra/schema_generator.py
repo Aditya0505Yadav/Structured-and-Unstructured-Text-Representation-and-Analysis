@@ -24,18 +24,22 @@ Convert this unstructured text into a SQLite database:
 
 {unstructured_data}
 
-Requirements:
-1. Create tables based on what entities you find in the text
-2. Add foreign keys to connect related tables  
+CRITICAL Requirements:
+1. Identify all entities in the text and create a table for each
+2. **MANDATORY:** Add FOREIGN KEY constraints to connect related tables
+   - If table A references table B, add: FOREIGN KEY (column_name) REFERENCES table_b(id)
+   - Example: If employees belong to departments, employees table must have:
+     department_id INTEGER, FOREIGN KEY (department_id) REFERENCES departments(id)
 3. Extract ALL data from the text - don't add anything not in the text
-4. Use INTEGER PRIMARY KEY AUTOINCREMENT for IDs
+4. Use INTEGER PRIMARY KEY AUTOINCREMENT for all ID columns
+5. Ensure parent tables (referenced tables) are created BEFORE child tables
 
-Return ONLY executable SQLite statements:
-- DROP TABLE IF EXISTS statements
-- CREATE TABLE statements with PRIMARY KEY and FOREIGN KEY
-- INSERT statements with the actual data from the text
+Return ONLY executable SQLite statements in this order:
+1. DROP TABLE IF EXISTS statements (child tables first, parent tables last)
+2. CREATE TABLE statements (parent tables first, child tables last)
+3. INSERT statements (parent tables first, child tables last)
 
-No markdown, no code blocks, just SQL.
+No markdown, no code blocks, no explanations - just SQL statements.
 """
         
         print("🔄 Generating schema via OpenAI API...")

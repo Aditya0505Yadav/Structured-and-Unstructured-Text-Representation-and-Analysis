@@ -55,14 +55,46 @@ class NLPProcessor:
         schema = self.db.get_schema_context()
         
         prompt = f"""
-Convert this question to a SQLite query:
+Convert this question to a SQLite query.
 
 Question: {question}
 
 Database schema:
 {schema}
 
-Return ONLY the SELECT statement. No explanations, no markdown.
+CRITICAL INSTRUCTIONS FOR MULTI-TABLE QUERIES:
+
+**STEP 1: CHECK TABLE RELATIONSHIPS FIRST**
+Look at the "=== TABLE RELATIONSHIPS ===" section at the top of the schema.
+These show you exactly how tables are connected via foreign keys.
+Format: table1.column → table2.column means table1.column references table2.column
+
+**STEP 2: IDENTIFY REQUIRED TABLES**
+Analyze which tables contain the data needed to answer the question.
+If information is spread across multiple tables, you MUST join them.
+
+**STEP 3: USE THE RELATIONSHIPS TO JOIN**
+When you need data from multiple tables:
+- Use the foreign key relationships shown in the TABLE RELATIONSHIPS section
+- Join table1 to table2 using: JOIN table2 ON table1.fk_column = table2.pk_column
+- Use INNER JOIN when both tables must have matching data
+- Use LEFT JOIN when you need all rows from the first table regardless of matches
+
+**STEP 4: WRITE THE QUERY**
+- Use table aliases (t1, t2, etc.) for readability
+- Qualify all column names with table aliases to avoid ambiguity
+- Include all necessary columns from all joined tables in SELECT
+
+EXAMPLES:
+❌ WRONG: SELECT name FROM customers WHERE city = 'NYC'
+   (if you need order information too)
+
+✅ CORRECT: SELECT c.name, o.order_date, o.total 
+             FROM customers c 
+             JOIN orders o ON c.customer_id = o.customer_id 
+             WHERE c.city = 'NYC'
+
+Return ONLY the executable SELECT statement. No explanations, no markdown, no code blocks.
 """
         
         # Use openai.ChatCompletion directly for version 0.28.1
